@@ -167,3 +167,31 @@ function mutation(arr) {
 }
 console.log("this is the result of the mutation function");
 console.log(mutation(["hello", "hey"]));
+
+//lab 6: missing letter detector
+function fearNotLetter (str){
+  for (let  i = 1; i < str.length; i++){
+    const current = str.charCodeAt(i);
+    const previous = str.charCodeAt(i -1) 
+    if (current - previous > 1) {
+      return String.fromCharCode(previous + 1);
+    }
+  }
+    return undefined;
+}
+console.log("this is the result of the missing letter detector function");
+console.log(fearNotLetter("abce"));
+
+//lab 7: sum all numbers in a range
+function sumAll(arr) {
+  const [min, max] = arr.sort((a, b) => a - b);
+  let sum = 0;
+
+  for (let i = min; i <= max; i++) {
+    sum += i;
+  }
+
+  return sum;
+}
+console.log("this is the result of the sum all numbers in a range function");
+console.log(sumAll([7, 77]));
