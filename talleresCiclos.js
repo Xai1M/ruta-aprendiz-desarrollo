@@ -195,3 +195,98 @@ function sumAll(arr) {
 }
 console.log("this is the result of the sum all numbers in a range function");
 console.log(sumAll([7, 77]));
+
+//lab 8 perfil finder
+let contacts = [
+  {
+    firstName: "Akira",
+    lastName: "Laine",
+    number: "0543236543",
+    likes: ["Pizza", "Coding", "Brownie Points"],
+  },
+  {
+    firstName: "Harry",
+    lastName: "Potter",
+    number: "0994372684",
+    likes: ["Hogwarts", "Magic", "Hagrid"],
+  },
+  {
+    firstName: "Sherlock",
+    lastName: "Holmes",
+    number: "0487345643",
+    likes: ["Intriguing Cases", "Violin"],
+  },
+  {
+    firstName: "Kristian",
+    lastName: "Vos",
+    number: "unknown",
+    likes: ["JavaScript", "Gaming", "Foxes"],
+  },
+];
+function lookUpProfile(name, prop) {
+  for (let i = 0; i < contacts.length; i++) {
+    if (contacts[i].firstName === name) {
+      if (contacts[i].hasOwnProperty(prop)) {
+        return contacts[i][prop];
+      } else {
+        return "No such property";
+      }
+    }
+  }
+  return "No such contact";
+}
+
+console.log("this is the result of the perfil finder function");
+console.log(lookUpProfile("Akira", "likes"));
+console.log(lookUpProfile("Kristian", "lastName"));
+console.log(lookUpProfile("Sherlock", "address"));
+console.log(lookUpProfile("Harry", "number"));
+
+//lab 9: data sanitizer
+function sanitizeLog(entry, disallowedCharacters) {
+  let result = "";
+  for (let i = 0; i < entry.length; i++) {
+    if (disallowedCharacters.includes(entry[i])) {
+      result += "#";
+    } else {
+      result += entry[i];
+    }
+  }
+  return result;
+}
+
+function cleanLogs(logs, disallowedCharacters) {
+  let totalCount = 0;
+  let sanitizedCount = 0;
+  let informationalCount = 0;
+  const cleaned = [];
+
+  for (let i = 0; i < logs.length; i++) {
+    const entry = logs[i];
+    totalCount++;
+
+    if (entry.includes("$")) {
+      return "Sanitizing stopped. Failure Reason: Fatal character occurred.";
+    }
+
+    if (entry[0] === "/") {
+      informationalCount++;
+      cleaned.push(entry);
+    } else {
+      sanitizedCount++;
+      cleaned.push(sanitizeLog(entry, disallowedCharacters));
+    }
+  }
+
+  return (
+    "Total Entry Count: " + totalCount + ". " +
+    "Sanitized Entry Count: " + sanitizedCount + ". " +
+    "Informational Entry Count: " + informationalCount + ". " +
+    "Finished sanitizing logs."
+  );
+}
+
+console.log("this is the result of the data sanitizer function");
+console.log(cleanLogs(["/info", "user$data", "normal entry"], ["$", "%"]));
+
+
