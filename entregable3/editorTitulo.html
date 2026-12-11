@@ -1,0 +1,31 @@
+//botón que permite cambiar el titulo de la página, su color utilizando  getElementById
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Manipulación del DOM</title>
+</head>
+<body>
+
+  <h1 id="titulo">Titulo original</h1>
+
+  <input type="text" id="texto" placeholder="Escribe el nuevo título">
+  <input type="color" id="color" value="#ff6347">
+  <button id="boton">Cambiar título</button>
+
+  <script>
+    const titulo = document.getElementById("titulo");
+    const texto = document.querySelector("#texto");
+    const color = document.querySelector("#color");
+    const boton = document.querySelector("#boton");
+
+    boton.addEventListener("click", () => {
+      titulo.textContent = texto.value;
+      titulo.style.color = color.value;
+    });
+  </script>
+
+</body>
+</html>
+

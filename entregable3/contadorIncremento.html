@@ -1,0 +1,35 @@
+// contador en pantalla con botones
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador editable</title>
+</head>
+<body>
+
+  <h1>Contador</h1>
+  <p id="valor">0</p>
+
+  <button id="sumar">+</button>
+  <button id="restar">−</button>
+
+  <script>
+    const valor = document.getElementById("valor");
+    const sumar = document.querySelector("#sumar");
+    const restar = document.querySelector("#restar");
+
+    let contador = 0; 
+
+    sumar.addEventListener("click", () => {
+      contador += 1;
+      valor.textContent = contador;
+    });
+
+    restar.addEventListener("click", () => {
+      contador -= 1;
+      valor.textContent = contador;
+    });
+  </script>
+
+</body>
+</html>

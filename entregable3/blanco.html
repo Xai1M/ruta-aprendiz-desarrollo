@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+<body>
+<form id="formulario">
+
+  <label>Nombre:</label>
+  <input type="text" id="nombre">
+  <small id="errorNombre"></small>
+
+  <br><br>
+
+  <label>Correo:</label>
+  <input type="text" id="correo">
+  <small id="errorCorreo"></small>
+
+  <br><br>
+
+  <label>Teléfono:</label>
+  <input type="text" id="telefono">
+  <small id="errorTelefono"></small>
+
+  <br><br>
+
+  <button type="submit">Enviar</button>
+
+</form>
+
+<p id="resultado"></p>
+</body>
+<script>
+
+ const formulario = document.getElementById("formulario");
+ const nombre = document.getElementById("nombre");
+ const correo = document.getElementById("correo");
+ const telefono = document.getElementById("telefono");
+ const errorNombre = document.getElementById("errorNombre");
+ const errorCorreo = document.getElementById("errorCorreo");
+ const errorTelefono = document.getElementById("errorTelefono");
+ const resultado = document.getElementById("resultado");   
+
+const submitListener = formulario.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let errores = false;
+
+  if (nombre.value.trim() === "") {
+    errorNombre.textContent = "El nombre es obligatorio.";
+    errores = true;
+  } else {
+    errorNombre.textContent = "";
+  }
+
+  if (correo.value.trim() === "") {
+    errorCorreo.textContent = "El correo es obligatorio.";
+    errores = true;
+  } else {
+    errorCorreo.textContent = "";
+  }
+
+  if (telefono.value.trim() === "") {
+    errorTelefono.textContent = "El teléfono es obligatorio.";
+    errores = true;
+  } else {
+    errorTelefono.textContent = "";
+  }
+
+  if (!errores) {
+    resultado.textContent = `Nombre: ${nombre.value}, Correo: ${correo.value}, Teléfono: ${telefono.value}`;
+  } else {
+    resultado.textContent = "";
+  }
+});
+</script>
+</html>

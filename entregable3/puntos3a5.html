@@ -1,0 +1,216 @@
+//punto 3: formulario de validación
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios DOM</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    section {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    h2 { margin-top: 0; font-size: 1.1rem; }
+
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+    input.error { border-color: #d33; background: #fff5f5; }
+
+    .msg { margin-top: 12px; font-weight: 600; }
+    .msg.ok { color: #1a7f37; }
+    .msg.err { color: #d33; }
+
+
+/* punto 4: mostrar y ocultar contenido */
+ .oculto { display: none; }
+
+
+/* punto 5: eliminar elementos dinámicamente */
+  ul { list-style: none; padding: 0; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    button {
+      cursor: pointer;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    li button { background: #d33; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+
+
+<!-- punto 3: validación del formulario -->
+  <section>
+    <h2>3. Validación de formulario</h2>
+    <form id="formulario" novalidate>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" />
+
+      <label for="correo">Correo electrónico</label>
+      <input type="text" id="correo" name="correo" />
+
+      <label for="telefono">Teléfono</label>
+      <input type="text" id="telefono" name="telefono" />
+
+      <div class="msg" id="mensajeFormulario"></div>
+
+      <button type="submit" style="margin-top:14px;">Enviar</button>
+    </form>
+  </section>
+
+
+  <!-- punto 4: mostrar y ocultar contenido -->
+  <section>
+    <h2>4. Mostrar y ocultar contenido</h2>
+    <button id="btnVerMas" type="button">Ver más</button>
+    <p id="textoExtra" class="oculto">
+ texto oculto c: si clickeas otra vez, se oculta de nuevo.
+    </p>
+  </section>
+
+
+<!-- 5: eliminación de elementos -->
+  <section>
+    <h2>5. Eliminar elementos dinámicamente</h2>
+    <ul id="lista">
+      <li>Manzana <button type="button" class="btnEliminar">Eliminar</button></li>
+      <li>Pera <button type="button" class="btnEliminar">Eliminar</button></li>
+      <li>Naranja <button type="button" class="btnEliminar">Eliminar</button></li>
+      <li>Uva <button type="button" class="btnEliminar">Eliminar</button></li>
+    </ul>
+  </section>
+  <!-- botón para agregar elementos a la lista -->
+  <section>
+    <h2>Agregar elementos a la lista</h2>
+    <input type="text" id="nuevoElemento" placeholder="Nuevo elemento" />
+    <button id="btnAgregar" type="button">Agregar</button>
+  </section>
+
+<!-- 3: validación del formulario -->
+<script>
+    const formulario = document.getElementById("formulario");
+    const inputNombre = document.getElementById("nombre");
+    const inputCorreo = document.getElementById("correo");
+    const inputTelefono = document.getElementById("telefono");
+    const mensajeFormulario = document.getElementById("mensajeFormulario");
+
+     const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const regexTelefono = /^\d+$/;
+
+        formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault(); // evita que la página se recargue
+        [inputNombre, inputCorreo, inputTelefono].forEach(function (input) {
+        input.classList.remove("error");
+      });
+      mensajeFormulario.textContent = "";
+      mensajeFormulario.className = "msg";
+
+      const nombre = inputNombre.value.trim();
+      const correo = inputCorreo.value.trim();
+      const telefono = inputTelefono.value.trim();
+      const errores = [];
+
+      // no campos vacios
+     if (nombre === "") {
+        errores.push("El nombre no puede estar vacío.");
+        inputNombre.classList.add("error");
+      }
+      if (correo === "") {
+        errores.push("El correo no puede estar vacío.");
+        inputCorreo.classList.add("error");
+      }
+      if (telefono === "") {
+        errores.push("El teléfono no puede estar vacío.");
+        inputTelefono.classList.add("error");
+      }
+      if (correo !== "" && !regexCorreo.test(correo)) {
+        errores.push("El correo no tiene un formato válido.");
+        inputCorreo.classList.add("error");
+      }
+      if (telefono !== "" && !regexTelefono.test(telefono)) {
+        errores.push("El teléfono debe contener únicamente números.");
+        inputTelefono.classList.add("error");
+      }
+      // resultado de la validación
+        if (errores.length > 0) {
+        mensajeFormulario.textContent = errores.join(" ");
+        mensajeFormulario.classList.add("err");
+      } else {
+        mensajeFormulario.textContent = "¡Formulario enviado correctamente!";
+        mensajeFormulario.classList.add("ok");
+        formulario.reset();
+      }
+    });
+
+
+// 4: mostrar y ocultar contenido
+  const btnVerMas = document.getElementById("btnVerMas");
+    const textoExtra = document.getElementById("textoExtra");
+
+    btnVerMas.addEventListener("click", function () {
+    const estaOculto = textoExtra.classList.toggle("oculto");
+      btnVerMas.textContent = estaOculto ? "Ver más" : "Ver menos";
+    });
+
+
+// 5: eliminar elementos del DOM
+  const lista = document.getElementById("lista");
+  lista.addEventListener("click", function (evento) {
+    if (evento.target.classList.contains("btnEliminar")) {
+      const li = evento.target.closest("li");
+      lista.removeChild(li);
+    }
+  });
+
+// Agregar elementos a la lista
+  const nuevoElemento = document.getElementById("nuevoElemento");
+  const btnAgregar = document.getElementById("btnAgregar");
+
+  btnAgregar.addEventListener("click", function () {
+    const texto = nuevoElemento.value.trim();
+    if (texto === "") return;
+
+    const li = document.createElement("li");
+    li.appendChild(document.createTextNode(texto + " "));
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "btnEliminar";
+    boton.textContent = "Eliminar";
+    li.appendChild(boton);
+
+    lista.appendChild(li);
+    nuevoElemento.value = "";
+  });
+</script>
+</body>
+</html>
